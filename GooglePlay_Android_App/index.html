@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelTerminal BX</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body { background:#000; color:#fff; font-family:monospace; margin:0; padding:14px; }
+  .p { color:#9b30ff; font-weight:bold; }
+  #out { white-space:pre-wrap; line-height:1.4; }
+  input { background:transparent; border:none; color:#0f0; font-family:monospace; font-size:16px; width:70%; outline:none; }
+</style>
+</head>
+<body>
+<div><b>&gt;_<span class="p">P</span>T</b> — PixelTerminal BX Mobile</div><hr color="#9b30ff">
+<div id="out">Type lk~help, lk-/PTH, !!, or bs-/Google
+</div>
+<div><span class="p">[android]@{PIXELOS}#$PT&gt;</span> <input id="in" autofocus></div>
+<script>
+const out = document.getElementById('out'), inp = document.getElementById('in');
+inp.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    const c = inp.value.trim(); inp.value = '';
+    out.textContent += `
+#$PT> ${c}
+`;
+    if (c === 'lk~help') out.textContent += 'Commands: lk~help | lk-/PTH | !! | bs-/Google
+';
+    else if (c === '!!') out.textContent += 'Removing mistakes.. |####################| 100%
+Access granted.
+';
+    else if (c.startsWith('bs-/')) window.open('https://google.com' + encodeURIComponent(c.slice(4)));
+    else out.textContent += `False ..[Unknown command ${c}]..
+Error_002 detected
+`;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "PixelTerminal BX",
+  "short_name": "PT BX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#9b30ff",
+  "icons": [
+    { "src": "icon-256.png", "sizes": "256x256", "type": "image/png" }
+  ]
+}
