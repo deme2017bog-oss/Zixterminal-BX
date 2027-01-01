@@ -36,3 +36,22 @@
    ```bash
    sudo apt install ./pixelterminal-bx_1.0.0_all.deb
 
+python3 -c '
+import os, re, shutil
+home = os.path.expanduser("~")
+# Update ~/ZT/README.md if present
+readme = os.path.join(home, "ZT", "README.md")
+if os.path.exists(readme):
+    txt = re.sub(r"ZIXterminal[- ]BX", "Zitroterminal-BX", open(readme).read(), flags=re.IGNORECASE)
+    open(readme, "w").write(txt)
+    print("Updated ~/ZT/README.md -> Zitroterminal-BX")
+# Rename local git clone if present
+old_repo = os.path.join(home, "Zixterminal-BX")
+new_repo = os.path.join(home, "Zitroterminal-BX")
+if os.path.isdir(old_repo) and not os.path.exists(new_repo):
+    shutil.move(old_repo, new_repo)
+    print(f"Renamed {old_repo} -> {new_repo}")
+' && bash -n ~/zixterminal.sh && cp ~/zixterminal.sh "/media/demetre/Ventoy k/PixelTerminal_Backup/zixterminal_latest.sh" && echo "Verified & Backed Up!"
+
+
+
